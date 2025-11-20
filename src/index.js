@@ -1,10 +1,13 @@
 const { app, BrowserWindow, Notification } = require('electron');
+const Logger = require('electron-log');
 const path = require('node:path');
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (require('electron-squirrel-startup')) {
   app.quit();
 }
+
+Logger.initialize();
 
 const createWindow = () => {
   // Create the browser window.
@@ -27,6 +30,7 @@ const createWindow = () => {
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(() => {
+  setTimeout(() => displayNotification(), 2000);
   createWindow();
 
   // On OS X it's common to re-create a window in the app when the
@@ -49,3 +53,11 @@ app.on('window-all-closed', () => {
 
 // In this file you can include the rest of your app's specific main process
 // code. You can also put them in separate files and import them here.
+const displayNotification = () => {
+  Logger.log('displayNotification');
+  const notification = new Notification({ title: 'Test notification', body: 'Hello world' });
+  notification.on('click', () => {
+    Logger.log('Notification clicked');
+  });
+  notification.show();
+}
